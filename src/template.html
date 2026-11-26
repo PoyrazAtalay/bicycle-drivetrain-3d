@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bicycle Shifting System: 3D Explainer</title>
+<meta name="description" content="Interactive 3D explainer of the bicycle shifting system: chain, cassette, derailleur, gear ratio and speed.">
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0e14; color: #e6e9ef; overflow: hidden;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  #scene { position: fixed; inset: 0; }
+  #ui { position: fixed; inset: 0; pointer-events: none; }
+  #boot { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: #8a93a6; font-size: 14px; pointer-events: none; }
+  #err { position: fixed; inset: 0; z-index: 9999; background: rgba(8, 10, 14, 0.94); display: none;
+    align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; }
+  #err.show { display: flex; }
+  #err .box { max-width: 560px; background: #151a23; border: 1px solid #4a2d2d; border-radius: 14px;
+    padding: 22px 24px; line-height: 1.5; }
+  #err h1 { font-size: 18px; margin: 0 0 10px; color: #ffb4a8; }
+  #err p { margin: 8px 0; color: #c9cfdb; font-size: 14px; }
+  #err pre { white-space: pre-wrap; word-break: break-word; background: #0b0e14; padding: 10px;
+    border-radius: 8px; font-size: 12px; color: #9aa3b5; max-height: 160px; overflow: auto; }
+  #err pre:empty { display: none; }
+  #err button { margin-top: 10px; background: #263042; color: #e6e9ef; border: 0; padding: 8px 14px;
+    border-radius: 8px; cursor: pointer; font: inherit; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="scene"></div>
+<div id="ui"></div>
+<div id="boot">Loading…</div>
+<div id="err" role="alert">
+  <div class="box">
+    <h1>The app could not start</h1>
+    <p id="err-msg"></p>
+    <pre id="err-detail"></pre>
+    <button id="err-close" type="button">Close</button>
+  </div>
+</div>
+
+<script>
+/* Classic (non-module) error layer: shows an error if the module fails to load or a JS error occurs. */
+(function () {
+  var READY_TIMEOUT_MS = 15000;
+  var errEl = document.getElementById('err');
+  var msgEl = document.getElementById('err-msg');
+  var detEl = document.getElementById('err-detail');
+  document.getElementById('err-close').addEventListener('click', function () {
+    errEl.classList.remove('show');
+  });
+  function show(msg, detail) {
+    if (window.__ready !== true && !errEl.classList.contains('show') && !detEl.textContent) { /* first error */ }
+    msgEl.textContent = msg;
+    var prev = detEl.textContent;
+    var add = detail ? String(detail) : '';
+    if (add && prev.indexOf(add) === -1) detEl.textContent = prev ? prev + '\n' + add : add;
+    errEl.classList.add('show');
+    var boot = document.getElementById('boot');
+    if (boot) boot.style.display = 'none';
+  }
+  window.addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t !== window && t.tagName) {
+      var src = t.src || t.href || t.tagName;
+      show('A file failed to load. Check your internet connection (Three.js is loaded from a CDN).', 'Source: ' + src);
+      return;
+    }
+    var err = e.error;
+    show('An unexpected error occurred.', (err && (err.stack || err.message)) || e.message || 'Unknown error');
+  }, true);
+  window.addEventListener('unhandledrejection', function (e) {
+    var r = e.reason;
+    show('An unexpected error occurred.', (r && (r.stack || r.message)) || String(r));
+  });
+  setTimeout(function () {
+    if (window.__ready !== true) {
+      show('The 3D scene did not start within ' + Math.round(READY_TIMEOUT_MS / 1000) + ' seconds. '
+        + 'This app loads the Three.js library from the internet (cdn.jsdelivr.net); check your connection and reload the page. '
+        + 'You can check the browser console (F12) for details.', 'Ready signal (__ready) was not received.');
+    }
+  }, READY_TIMEOUT_MS);
+})();
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+/*@@CORE@@*/
+
+/*@@SCENE@@*/
+
+/*@@UI@@*/
+
+/*@@MAIN@@*/
+</script>
+</body>
+</html>
