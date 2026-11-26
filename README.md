@@ -47,7 +47,7 @@ No server or build step is needed. The page loads Three.js from `cdn.jsdelivr.ne
 ## Limitations
 
 - The physics is simplified; the model covers only what `src/core.js` implements.
-- Each gear shift takes a fixed crank angle of half a turn. When another shift is queued, the shift is shorter (0.6 of a turn).
+- Each gear shift takes a fixed crank angle of half a turn. When another shift is queued, the shift is shorter (0.3 of a turn).
 - Three.js is loaded from a CDN, so offline use is not possible.
 
 ## Development
